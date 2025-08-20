@@ -2,9 +2,10 @@ const express = require('express')
 const app = express()
 const router = express.Router()
 require('dotenv').config()
+
 const movieRoutes = require('./routes/movieRoutes')
 
-app.use('/api/movies', userRoutes)
+app.use('/api/movies', movieRoutes)
 
 
 
