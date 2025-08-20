@@ -6,12 +6,7 @@ router.get('/',(req,res)=> {
     res.send('Get all movies')
 })
 
-router.get('/search',(req,res)=> {
-    res.send('Success')
-})
-
-router.get('/movies/:id',(req,res)=> {
-    res.send('Fetcheed movie details')
-})
+router.get('/search', movieController.handleMovieSearches)
+router.get('/:id', movieController.detailsForMovies)
 
 module.exports = router

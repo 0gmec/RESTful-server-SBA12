@@ -1,26 +1,36 @@
-const getAllMovies = (req,res)=> {
-    const movies = [{id: 1, title: '', }]
-}
+const axios = require('axios')
 
-app.get('/api/search',async (req,res)=> {
-    const {title} = req.query.title
-    const url = `http://www.omdbapi.com/?i=tt3896198&apikey=bab5a8b8`
+
+const handleMovieSearches =  async (req,res)=> {
+    const title = req.query.title
+    const url  = `http://www.omdbapi.com/?s=${title}&apikey=${process.env.OMDB_API_KEY}`
 try {
-    const apiResponse = await fetch(url)
+    const apiResponse = await axios.get(url)
+    res.json(apiResponse.data)
 
-    if (apiResponse.status === 400 ) {
+    if (!title === 400 ) {
         return res.status(400).json({error: `Title ${title} query parameter is required`})
-    }
-    if (!apiResponse.ok) {
-        throw new Error(`External API returned status ${apiResponse.status}`)
     }
 
 }catch (error) {
-    console.error('API request failed:', error.message)
+    console.error('API failed:', error.response.status, error.response.data )
+    res.status(error.response.status).json({message: 'Error fetching data.'})
 }
-})
+}
 
-app.get('/api/movies/:id',async (req,res)=> {
-    const {id} = req.params.id
+const detailsForMovies = async (req,res)=> {
+    const id = req.params.id
+    const url = `http://www.omdbapi.com/?i=${id}&apikey=${process.env.OMDB_API_KEY}`;
+    try{
+        const apiResponse = await axios.get(url)
+    res.json(apiResponse.data)
+    }catch (error){
+        console.error('API failed:', error.response.status, error.response.data )
+    res.status(error.response.status).json({message: 'Error fetching movie details.'})
+    }
 
-})
+}
+module.exports = {
+    handleMovieSearches,
+    detailsForMovies,
+}
